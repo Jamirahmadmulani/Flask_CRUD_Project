@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Student List</h2>
+<a href="/add" class="btn btn-primary mb-3">Add Student</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+            <a href="/edit/{{ s.id }}" class="btn btn-warning btn-sm">Edit</a>
+         </td>
+         <td>   <a href="/delete/{{ s.id }}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
